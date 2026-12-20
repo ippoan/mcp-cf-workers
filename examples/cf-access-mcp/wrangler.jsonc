@@ -2,6 +2,8 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "cf-access-mcp",
   "main": "src/index.ts",
+  // *.workers.dev は zone の外で WAF が効かないので公開しない
+  "workers_dev": false,
   // 他 ippoan worker と同じアカウント。設定すると wrangler が /memberships
   // lookup を skip して Workers Scripts:Edit だけで認証できる。
   "account_id": "24b45709d060d957340180e995f0d373",
