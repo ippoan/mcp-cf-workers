@@ -23,16 +23,10 @@ manual reconnect is required).
 
 ## Deploy
 
-### Option A — GitHub Actions (no local Cloudflare creds needed)
-
-The **`deploy example echo-do-ws`** workflow **auto-deploys on every push to
-`main`** that touches this example or the lib `src/` it bundles, baking
-`BUILD_TAG = <commit SHA>` so each deploy is a distinct, visible version. It uses
-the repo's `CLOUDFLARE_API_TOKEN` secret and prints the `…/mcp` endpoint in the
-run summary. You can also dispatch it manually (Actions → Run workflow) with an
-explicit `build_tag`.
-
-### Option B — local wrangler
+There is no CI deploy and no live worker: both were removed in 2026-12 once the
+verification was done. Deploy from a checkout when you need it again, set
+`workers_dev = true` in `wrangler.toml` for the duration, and delete the worker
+(`npx wrangler delete`) when finished.
 
 ```sh
 cd examples/echo-do-ws
@@ -55,9 +49,8 @@ claude mcp add --transport http echo-do-ws https://echo-do-ws.<subdomain>.worker
 
 1. Start a Claude Code session and run `/mcp` (or list tools). Confirm `echo` /
    `bump_version` are present and note the tag `echo` answers with.
-2. **Keep the session open.** Trigger a re-deploy with a new tag: just push to
-   `main` (auto-deploy bakes the new commit SHA), or dispatch the workflow with
-   an explicit `build_tag`, or locally bump `BUILD_TAG` and `npx wrangler deploy`.
+2. **Keep the session open.** Trigger a re-deploy with a new tag: bump
+   `BUILD_TAG` and run `npx wrangler deploy`.
 3. In the **same** session, call `echo` again.
    - ✅ **Gate passes** if, after the deploy, the client reconnects and `echo`
      now reports the **new** tag (and any newly added tool appears) **without
